@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Məndən üzr 🥺</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(145deg, #ffdde1 0%, #ee9ca7 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 90%;
+            width: 400px;
+            backdrop-filter: blur(5px);
+            border: 2px solid white;
+        }
+        h1 {
+            color: #b23b4b;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+        }
+        .question {
+            font-size: 2rem;
+            color: #721c24;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .button-container {
+            position: relative;
+            height: 150px;
+            margin: 20px 0;
+        }
+        .yes-btn {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 4px 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid white;
+            transition: transform 0.2s;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        .no-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 4px 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 2px solid white;
+            transition: all 0.1s ease;
+            position: absolute;
+            z-index: 1;
+        }
+        .love-message {
+            font-size: 3rem;
+            color: #d6336c;
+            text-shadow: 3px 3px 6px #ffffff;
+            margin: 40px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            font-weight: bold;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+        .hidden {
+            display: none;
+        }
+        .footer-note {
+            margin-top: 20px;
+            color: #721c24;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+        .yes-area {
+            display: none;
+        }
+        .yes-area.show {
+            display: block;
+        }
+        .question-area.hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <!-- Sual və düymələr burada olacaq -->
+    <div id="questionArea">
+        <h1>🥺 Mənim Gözəl Sevgilim... 🥺</h1>
+        <div class="question">Məni sevirsən?</div>
+        <div class="button-container" id="buttonContainer">
+            <button class="yes-btn" id="yesBtn">Hə ❤️</button>
+            <button class="no-btn" id="noBtn">Yox 💔</button>
+        </div>
+        <div class="footer-note">(Yox düyməsi qaçacaq, təəccüblənmə 😉)</div>
+    </div>
+
+    <!-- Sevgi mesajı burada çıxacaq (əvvəlcə gizli) -->
+    <div id="loveMessageArea" class="hidden">
+        <div class="love-message">
+            Səni çooooox sevirəm! ❤️❤️❤️
+        </div>
+        <p style="font-size: 1.4rem; color: #a12b4a;">Cooooxxx sevyemmm senii esseybasss</p>
+        <p style="font-size: 1.2rem;">😘😘😘</p>
+    </div>
+</div>
+
+<script>
+    // Düymələri və sahələri tapırıq
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const questionArea = document.getElementById('questionArea');
+    const loveMessageArea = document.getElementById('loveMessageArea');
+    const container = document.getElementById('buttonContainer');
+    
+    // 'Yox' düyməsinin ölçüsünü alaq
+    const btnWidth = 120; // təxmini en
+    const btnHeight = 60; // təxmini hündürlük
+
+    // Container-in ölçülərini alaq
+    function getContainerDimensions() {
+        const containerRect = container.getBoundingClientRect();
+        return {
+            width: containerRect.width,
+            height: containerRect.height
+        };
+    }
+
+    // Random pozisiya yaradaq (düymə container içində qalsın deyə)
+    function getRandomPosition() {
+        const dims = getContainerDimensions();
+        
+        // Düymənin tamamilə container içində qalması üçün max sərhədlər
+        const maxLeft = Math.max(0, dims.width - btnWidth - 20); // 20px padding
+        const maxTop = Math.max(0, dims.height - btnHeight - 20);
+
+        // Əgər container düymədən kiçikdirsə, mərkəzdə qalsın
+        if (maxLeft <= 0 || maxTop <= 0) {
+            return { left: '50%', top: '50%', transform: 'translate(-50%, -50%)' };
+        }
+
+        const left = Math.random() * maxLeft;
+        const top = Math.random() * maxTop;
+
+        return {
+            left: left + 'px',
+            top: top + 'px',
+            transform: 'none' // transform-u sıfırlayırıq
+        };
+    }
+
+    // 'Yox' düyməsini hərəkət etdir
+    function moveNoButton() {
+        const pos = getRandomPosition();
+        noBtn.style.left = pos.left;
+        noBtn.style.top = pos.top;
+        noBtn.style.transform = pos.transform;
+    }
+
+    // 'Yox' düyməsinə hover və ya toxunma (mobile üçün touch)
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault(); // scroll olmasın
+        moveNoButton();
+    });
+
+    // 'Hə' düyməsinə klik
+    yesBtn.addEventListener('click', function() {
+        // Sual hissəsini gizlət
+        questionArea.style.display = 'none';
+        // Sevgi mesajını göstər
+        loveMessageArea.classList.remove('hidden');
+    });
+
+    // 'Yox' düyməsinə klik (qaçmağa davam etsin, amma sığallana bilməz)
+    noBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        // Kliklənəndə də yerini dəyiş
+        moveNoButton();
+        
+        // Əlavə olaraq zarafat xatirinə konsola yazaq və ya bir şey edək
+        console.log("Yox düyməsi klikləndi, amma qaçdı! 😄");
+        
+        // İstəyirsən, burda kiçik bir alert əlavə edək? Çox spam olmasın deyə yox
+        // Amma əyləncəli olsun deyə hər klikdə random mesaj göstərə bilərik.
+        const messages = ["Aya çatdım! 🚀", "Tut bilməzsən! 😜", "Niyə məni sıxırsan? 🥺", "Sən məni heç vaxt tuta bilməyəcəksən! 😘"];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        
+        // Qısa bildiriş kimi göstərək (isteğe bağlı)
+        const oldFooter = document.querySelector('.footer-note');
+        if(oldFooter) {
+            oldFooter.innerHTML = randomMsg + " Yox düyməsi qaçır!";
+        }
+    });
+
+    // Səhifə yüklənəndə və ölçü dəyişəndə düymənin yerini tənzimlə
+    window.addEventListener('resize', function() {
+        // Düyməni sıfırlayaq ki, container içində qalsın
+        noBtn.style.left = '50%';
+        noBtn.style.top = '50%';
+        noBtn.style.transform = 'translate(-50%, -50%)';
+    });
+
+    // Mobil toxunma hadisələrini idarə et
+    noBtn.addEventListener('touchmove', function(e) {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    // Əlavə: 'Yox' düyməsi heç vaxt 'Hə' düyməsinin üstünə çıxmasın deyə z-index
+    // CSS-də .yes-btn z-index: 2, .no-btn z-index: 1. Hə düyməsi həmişə üstdə.
+    
+    // Səhifə yüklənəndə 'yox' düyməsini random yerləşdirək ki, ilk baxışda o da qaçsın
+    window.onload = function() {
+        // 'Yox' düyməsinin ilk mövqeyi 50% olsun, sonra bir az gecikmə ilə qaçsın
+        setTimeout(() => {
+            moveNoButton();
+        }, 500);
+        
+        // Həmçinin hər 2 saniyədə bir qaçsın (isteğe bağlı, əyləncəli olsun deyə)
+        // Amma çox sürətli olmasın deyə interval əlavə edə bilərik.
+        setInterval(() => {
+            // Yox düyməsi görünürdürsə və questionArea görünürdürsə hərəkət etsin
+            if (noBtn && questionArea.style.display !== 'none') {
+                moveNoButton();
+            }
+        }, 2000); // hər 2 saniyədə bir qaçsın
+    };
+</script>
+
+</body>
+</html>
